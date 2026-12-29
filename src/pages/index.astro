@@ -1,16 +1,43 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const blogs = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
+
+const essays = (await getCollection('philosophy', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Vaibhav Kalyan">
+  <h1>Hi, I'm Vaibhav.</h1>
+  <p>
+    Undergrad at IIT Kanpur studying Statistics &amp; Data Science (CS minor). I write about
+    machine learning, LLM interpretability, quantitative finance, and philosophy—and run
+    benchmarks on my laptop GPU.
+  </p>
+
+  <h2>Recent ML Blogs</h2>
+  <ul class="post-list">
+    {blogs.map((post) => (
+      <li>
+        <a href={`/blog/${post.id}`}>{post.data.title}</a>
+        <span class="meta">{post.data.pubDate.toISOString().slice(0, 10)}</span>
+      </li>
+    ))}
+  </ul>
+  <p><a href="/blog">All blog posts →</a></p>
+
+  <h2>Philosophy &amp; Essays</h2>
+  <ul class="post-list">
+    {essays.map((essay) => (
+      <li>
+        <a href={`/philosophy/${essay.id}`}>{essay.data.title}</a>
+        <span class="meta">{essay.data.pubDate.toISOString().slice(0, 10)}</span>
+      </li>
+    ))}
+  </ul>
+  <p><a href="/philosophy">All essays →</a></p>
+</BaseLayout>

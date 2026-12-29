@@ -1,0 +1,39 @@
+---
+// src/pages/projects.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  {
+    name: 'CS787 — Safety vs. Creativity',
+    desc: 'Dynamic logits processing on Qwen and Zephyr models to reduce over-refusal on creative prompts.',
+  },
+  {
+    name: 'WatcherMCP',
+    desc: 'Human-in-the-loop AI agent for hardware operations with read-only MCP zoning.',
+  },
+  {
+    name: 'Knock',
+    desc: 'Open-source multilingual AI welfare navigator (3rd place, Cline Hackathon @ IIT Kanpur).',
+  },
+  {
+    name: 'ScriptTrace',
+    desc: 'R package for forensic code authorship identification trained on AI-SOCO.',
+  },
+  {
+    name: 'TheDrive',
+    desc: 'E2E encrypted AI cloud storage node (1st place, Takneek \'25).',
+  },
+];
+---
+
+<BaseLayout title="Projects — Vaibhav Kalyan">
+  <h1>Projects</h1>
+  <div class="card-grid">
+    {projects.map((p) => (
+      <div class="card">
+        <h3>{p.name}</h3>
+        <p>{p.desc}</p>
+      </div>
+    ))}
+  </div>
+</BaseLayout>

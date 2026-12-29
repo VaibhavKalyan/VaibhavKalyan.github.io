@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'ML research, benchmarks, and philosophy essays.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="site-title" href="/">vaibhav kalyan</a>
+      <nav>
+        <a href="/blog">blog</a>
+        <a href="/philosophy">philosophy</a>
+        <a href="/projects">projects</a>
+        <a href="/now">now</a>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">◐</button>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      © {new Date().getFullYear()} Vaibhav Kalyan · Built with Astro &amp; GitHub Pages
+    </footer>
+    <script is:inline>
+      const btn = document.getElementById('theme-toggle');
+      btn?.addEventListener('click', () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+        }
+      });
+    </script>
+  </body>
+</html>
